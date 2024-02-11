@@ -35,5 +35,38 @@
       0.7991568804576935
     ],
     "sd": 0.003197169038142528
+  },
+  {
+    "model": "Logistic",
+    "features": [
+      "Gender",
+      "Age",
+      "Height",
+      "Weight",
+      "family_history_with_overweight",
+      "FAVC",
+      "FCVC",
+      "NCP",
+      "CAEC",
+      "SMOKE",
+      "CH2O",
+      "SCC",
+      "FAF",
+      "TUE",
+      "CALC",
+      "MTRANS"
+    ],
+    "estimator": "LogisticRegression(max_iter=1500)",
+    "accuracy": 0.8595086113452969,
+    "macro_f1": 0.8437305818177748,
+    "gain": 0.057569553173551724,
+    "folds": [
+      0.8603251053582179,
+      0.8605841613971695,
+      0.8509485094850948,
+      0.8666064438422162,
+      0.8590785907859079
+    ],
+    "sd": 0.005013241627290387
   }
 ]
