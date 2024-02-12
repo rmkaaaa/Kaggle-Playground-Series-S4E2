@@ -68,5 +68,39 @@
       0.8590785907859079
     ],
     "sd": 0.005013241627290387
+  },
+  {
+    "model": "Logistic + BMI",
+    "features": [
+      "Gender",
+      "Age",
+      "Height",
+      "Weight",
+      "family_history_with_overweight",
+      "FAVC",
+      "FCVC",
+      "NCP",
+      "CAEC",
+      "SMOKE",
+      "CH2O",
+      "SCC",
+      "FAF",
+      "TUE",
+      "CALC",
+      "MTRANS",
+      "BMI"
+    ],
+    "estimator": "LogisticRegression(max_iter=1500)",
+    "accuracy": 0.8634830784053956,
+    "macro_f1": 0.848389372083523,
+    "gain": 0.003974467060098741,
+    "folds": [
+      0.8648404575556894,
+      0.8629930743751882,
+      0.8554652213188798,
+      0.8690153568202349,
+      0.8651008732309545
+    ],
+    "sd": 0.004463003000011402
   }
 ]
