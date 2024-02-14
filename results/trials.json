@@ -102,5 +102,39 @@
       0.8651008732309545
     ],
     "sd": 0.004463003000011402
+  },
+  {
+    "model": "Tree",
+    "features": [
+      "Gender",
+      "Age",
+      "Height",
+      "Weight",
+      "family_history_with_overweight",
+      "FAVC",
+      "FCVC",
+      "NCP",
+      "CAEC",
+      "SMOKE",
+      "CH2O",
+      "SCC",
+      "FAF",
+      "TUE",
+      "CALC",
+      "MTRANS",
+      "BMI"
+    ],
+    "estimator": "DecisionTreeClassifier(max_depth=7, min_samples_leaf=12, random_state=42)",
+    "accuracy": 0.8609538720944238,
+    "macro_f1": 0.8469164834208748,
+    "gain": -0.0025292063109718654,
+    "folds": [
+      0.8612281757977123,
+      0.8536585365853658,
+      0.8578741342968985,
+      0.8599819331526649,
+      0.8720264980427582
+    ],
+    "sd": 0.0061045828409439645
   }
 ]
