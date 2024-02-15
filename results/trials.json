@@ -136,5 +136,39 @@
       0.8720264980427582
     ],
     "sd": 0.0061045828409439645
+  },
+  {
+    "model": "Forest",
+    "features": [
+      "Gender",
+      "Age",
+      "Height",
+      "Weight",
+      "family_history_with_overweight",
+      "FAVC",
+      "FCVC",
+      "NCP",
+      "CAEC",
+      "SMOKE",
+      "CH2O",
+      "SCC",
+      "FAF",
+      "TUE",
+      "CALC",
+      "MTRANS",
+      "BMI"
+    ],
+    "estimator": "RandomForestClassifier(min_samples_leaf=2, n_estimators=150, n_jobs=2,\n                       random_state=42)",
+    "accuracy": 0.8981091171865591,
+    "macro_f1": 0.8869481581550118,
+    "gain": 0.0371552450921353,
+    "folds": [
+      0.9021673690547862,
+      0.8979223125564589,
+      0.8870822041553749,
+      0.8961156278229448,
+      0.9072568503462812
+    ],
+    "sd": 0.0067194067699278956
   }
 ]
