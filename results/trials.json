@@ -237,5 +237,38 @@
       0.9105691056910569
     ],
     "sd": 0.0062767299227370135
+  },
+  {
+    "model": "Small leaves",
+    "features": [
+      "Gender",
+      "Age",
+      "Height",
+      "Weight",
+      "family_history_with_overweight",
+      "FAVC",
+      "FCVC",
+      "NCP",
+      "CAEC",
+      "SMOKE",
+      "CH2O",
+      "SCC",
+      "FAF",
+      "TUE",
+      "CALC",
+      "MTRANS"
+    ],
+    "estimator": "HistGradientBoostingClassifier(early_stopping=False, l2_regularization=1,\n                               learning_rate=0.06, max_iter=155,\n                               max_leaf_nodes=9, random_state=42)",
+    "accuracy": 0.905094544140672,
+    "macro_f1": 0.8947407342940998,
+    "gain": 0.002167891123690202,
+    "folds": [
+      0.9027694160144492,
+      0.9036434808792533,
+      0.9018367961457392,
+      0.9042457091237579,
+      0.9129780186690756
+    ],
+    "sd": 0.004024783691538511
   }
 ]
