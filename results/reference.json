@@ -1,0 +1,355 @@
+{
+  "source": "S4E2",
+  "inputs": {
+    "train.csv": "fec835cc642ffbc3274a026abfe465d0aaceedfe2f7b35d987029f676d7dae6d",
+    "test.csv": "662c27acc06073c2240b91940b72d48cb3c1ebd4ff89fb22b354e46f8363cbb3",
+    "sample_submission.csv": "1e363d3034f9f8350c22b5efe890b37dd1869b9c5b60e75c77ff32aee9e7ee91"
+  },
+  "split": "0a90660b051584d360d7902cc6986984e47afb202c25c2f39e231b7c4d99e44e",
+  "development": 16606,
+  "holdout": 4152,
+  "trials": [
+    {
+      "model": "Majority",
+      "features": [
+        "Weight"
+      ],
+      "estimator": "DummyClassifier(strategy='most_frequent')",
+      "accuracy": 0.19492954353848008,
+      "macro_f1": 0.04660873571824537,
+      "gain": 0.0,
+      "folds": [
+        0.1950632149307646,
+        0.19482083709725986,
+        0.19482083709725986,
+        0.19482083709725986,
+        0.1951219512195122
+      ],
+      "sd": 0.00013441728132923455
+    },
+    {
+      "model": "Height + weight",
+      "features": [
+        "Height",
+        "Weight"
+      ],
+      "estimator": "LogisticRegression(max_iter=1500)",
+      "accuracy": 0.8019390581717452,
+      "macro_f1": 0.7891172899750216,
+      "gain": 0.607009514633265,
+      "folds": [
+        0.8073449729078868,
+        0.8006624510689552,
+        0.7988557663354411,
+        0.8036735922914785,
+        0.7991568804576935
+      ],
+      "sd": 0.003197169038142528
+    },
+    {
+      "model": "Logistic",
+      "features": [
+        "Gender",
+        "Age",
+        "Height",
+        "Weight",
+        "family_history_with_overweight",
+        "FAVC",
+        "FCVC",
+        "NCP",
+        "CAEC",
+        "SMOKE",
+        "CH2O",
+        "SCC",
+        "FAF",
+        "TUE",
+        "CALC",
+        "MTRANS"
+      ],
+      "estimator": "LogisticRegression(max_iter=1500)",
+      "accuracy": 0.8595086113452969,
+      "macro_f1": 0.8437305818177748,
+      "gain": 0.057569553173551724,
+      "folds": [
+        0.8603251053582179,
+        0.8605841613971695,
+        0.8509485094850948,
+        0.8666064438422162,
+        0.8590785907859079
+      ],
+      "sd": 0.005013241627290387
+    },
+    {
+      "model": "Logistic + BMI",
+      "features": [
+        "Gender",
+        "Age",
+        "Height",
+        "Weight",
+        "family_history_with_overweight",
+        "FAVC",
+        "FCVC",
+        "NCP",
+        "CAEC",
+        "SMOKE",
+        "CH2O",
+        "SCC",
+        "FAF",
+        "TUE",
+        "CALC",
+        "MTRANS",
+        "BMI"
+      ],
+      "estimator": "LogisticRegression(max_iter=1500)",
+      "accuracy": 0.8634830784053956,
+      "macro_f1": 0.848389372083523,
+      "gain": 0.003974467060098741,
+      "folds": [
+        0.8648404575556894,
+        0.8629930743751882,
+        0.8554652213188798,
+        0.8690153568202349,
+        0.8651008732309545
+      ],
+      "sd": 0.004463003000011402
+    },
+    {
+      "model": "Tree",
+      "features": [
+        "Gender",
+        "Age",
+        "Height",
+        "Weight",
+        "family_history_with_overweight",
+        "FAVC",
+        "FCVC",
+        "NCP",
+        "CAEC",
+        "SMOKE",
+        "CH2O",
+        "SCC",
+        "FAF",
+        "TUE",
+        "CALC",
+        "MTRANS",
+        "BMI"
+      ],
+      "estimator": "DecisionTreeClassifier(max_depth=7, min_samples_leaf=12, random_state=42)",
+      "accuracy": 0.8609538720944238,
+      "macro_f1": 0.8469164834208748,
+      "gain": -0.0025292063109718654,
+      "folds": [
+        0.8612281757977123,
+        0.8536585365853658,
+        0.8578741342968985,
+        0.8599819331526649,
+        0.8720264980427582
+      ],
+      "sd": 0.0061045828409439645
+    },
+    {
+      "model": "Forest",
+      "features": [
+        "Gender",
+        "Age",
+        "Height",
+        "Weight",
+        "family_history_with_overweight",
+        "FAVC",
+        "FCVC",
+        "NCP",
+        "CAEC",
+        "SMOKE",
+        "CH2O",
+        "SCC",
+        "FAF",
+        "TUE",
+        "CALC",
+        "MTRANS",
+        "BMI"
+      ],
+      "estimator": "RandomForestClassifier(min_samples_leaf=2, n_estimators=150, n_jobs=2,\n                       random_state=42)",
+      "accuracy": 0.8981091171865591,
+      "macro_f1": 0.8869481581550118,
+      "gain": 0.0371552450921353,
+      "folds": [
+        0.9021673690547862,
+        0.8979223125564589,
+        0.8870822041553749,
+        0.8961156278229448,
+        0.9072568503462812
+      ],
+      "sd": 0.0067194067699278956
+    },
+    {
+      "model": "Boost",
+      "features": [
+        "Gender",
+        "Age",
+        "Height",
+        "Weight",
+        "family_history_with_overweight",
+        "FAVC",
+        "FCVC",
+        "NCP",
+        "CAEC",
+        "SMOKE",
+        "CH2O",
+        "SCC",
+        "FAF",
+        "TUE",
+        "CALC",
+        "MTRANS"
+      ],
+      "estimator": "HistGradientBoostingClassifier(early_stopping=False, l2_regularization=1,\n                               learning_rate=0.08, max_iter=110,\n                               max_leaf_nodes=15, random_state=42)",
+      "accuracy": 0.9051547633385524,
+      "macro_f1": 0.8948645291524941,
+      "gain": 0.007045646151993323,
+      "folds": [
+        0.901264298615292,
+        0.9036434808792533,
+        0.9015356820234869,
+        0.9054501656127673,
+        0.9138813610358326
+      ],
+      "sd": 0.0046207836910873165
+    },
+    {
+      "model": "Boost + BMI",
+      "features": [
+        "Gender",
+        "Age",
+        "Height",
+        "Weight",
+        "family_history_with_overweight",
+        "FAVC",
+        "FCVC",
+        "NCP",
+        "CAEC",
+        "SMOKE",
+        "CH2O",
+        "SCC",
+        "FAF",
+        "TUE",
+        "CALC",
+        "MTRANS",
+        "BMI"
+      ],
+      "estimator": "HistGradientBoostingClassifier(early_stopping=False, l2_regularization=1,\n                               learning_rate=0.08, max_iter=110,\n                               max_leaf_nodes=15, random_state=42)",
+      "accuracy": 0.9029266530169818,
+      "macro_f1": 0.8923096670919831,
+      "gain": -0.0022281103215705533,
+      "folds": [
+        0.9084888621312462,
+        0.8952122854561879,
+        0.8961156278229448,
+        0.9042457091237579,
+        0.9105691056910569
+      ],
+      "sd": 0.0062767299227370135
+    },
+    {
+      "model": "Small leaves",
+      "features": [
+        "Gender",
+        "Age",
+        "Height",
+        "Weight",
+        "family_history_with_overweight",
+        "FAVC",
+        "FCVC",
+        "NCP",
+        "CAEC",
+        "SMOKE",
+        "CH2O",
+        "SCC",
+        "FAF",
+        "TUE",
+        "CALC",
+        "MTRANS"
+      ],
+      "estimator": "HistGradientBoostingClassifier(early_stopping=False, l2_regularization=1,\n                               learning_rate=0.06, max_iter=155,\n                               max_leaf_nodes=9, random_state=42)",
+      "accuracy": 0.905094544140672,
+      "macro_f1": 0.8947407342940998,
+      "gain": 0.002167891123690202,
+      "folds": [
+        0.9027694160144492,
+        0.9036434808792533,
+        0.9018367961457392,
+        0.9042457091237579,
+        0.9129780186690756
+      ],
+      "sd": 0.004024783691538511
+    }
+  ],
+  "selected": "Boost",
+  "final": {
+    "accuracy": 0.9084778420038536,
+    "macro_f1": 0.8985097853953132
+  },
+  "errors": {
+    "Insufficient_Weight": {
+      "Insufficient_Weight": 477,
+      "Normal_Weight": 26,
+      "Overweight_Level_I": 2,
+      "Overweight_Level_II": 0,
+      "Obesity_Type_I": 0,
+      "Obesity_Type_II": 0,
+      "Obesity_Type_III": 0
+    },
+    "Normal_Weight": {
+      "Insufficient_Weight": 30,
+      "Normal_Weight": 553,
+      "Overweight_Level_I": 25,
+      "Overweight_Level_II": 7,
+      "Obesity_Type_I": 2,
+      "Obesity_Type_II": 0,
+      "Obesity_Type_III": 0
+    },
+    "Overweight_Level_I": {
+      "Insufficient_Weight": 1,
+      "Normal_Weight": 38,
+      "Overweight_Level_I": 377,
+      "Overweight_Level_II": 63,
+      "Obesity_Type_I": 6,
+      "Obesity_Type_II": 0,
+      "Obesity_Type_III": 0
+    },
+    "Overweight_Level_II": {
+      "Insufficient_Weight": 0,
+      "Normal_Weight": 6,
+      "Overweight_Level_I": 45,
+      "Overweight_Level_II": 411,
+      "Obesity_Type_I": 38,
+      "Obesity_Type_II": 4,
+      "Obesity_Type_III": 0
+    },
+    "Obesity_Type_I": {
+      "Insufficient_Weight": 1,
+      "Normal_Weight": 1,
+      "Overweight_Level_I": 9,
+      "Overweight_Level_II": 36,
+      "Obesity_Type_I": 515,
+      "Obesity_Type_II": 16,
+      "Obesity_Type_III": 4
+    },
+    "Obesity_Type_II": {
+      "Insufficient_Weight": 0,
+      "Normal_Weight": 0,
+      "Overweight_Level_I": 0,
+      "Overweight_Level_II": 0,
+      "Obesity_Type_I": 17,
+      "Obesity_Type_II": 633,
+      "Obesity_Type_III": 0
+    },
+    "Obesity_Type_III": {
+      "Insufficient_Weight": 0,
+      "Normal_Weight": 0,
+      "Overweight_Level_I": 1,
+      "Overweight_Level_II": 0,
+      "Obesity_Type_I": 1,
+      "Obesity_Type_II": 1,
+      "Obesity_Type_III": 806
+    }
+  }
+}
