@@ -2,9 +2,9 @@
 
 [Kaggle · Playground Series S4E2](https://www.kaggle.com/competitions/playground-series-s4e2) · [Notebook](obesity.ipynb)
 
-Which features distinguish adjacent weight classes? Nine experiments compare seven-class predictions using the same five validation folds. All scores are local. Both Git dates follow a reconstructed February 2024 study schedule (UTC+3).
+Which features distinguish adjacent weight classes? Nine experiments compare seven-class predictions using the same five validation folds. All scores are local.
 
-Какие признаки помогают различить соседние весовые категории? В девяти экспериментах сравниваю прогнозы семи классов на одних и тех же пяти фолдах. Все оценки получены локально. Даты авторства и записи коммитов отражают условный график занятий за февраль 2024 года по Минску.
+Какие признаки помогают различить соседние весовые категории? В девяти экспериментах сравниваю прогнозы семи классов на одних и тех же пяти фолдах. Все оценки получены локально.
 
 ## Holdout / Отложенная выборка
 
@@ -37,3 +37,23 @@ BMI improved logistic regression by 0.397 pp. For boosting, adding the same feat
 Добавление ИМТ улучшило логистическую регрессию на 0.397 п. п. У бустинга тот же признак снизил точность на 0.223 п. п. В последнем эксперименте одновременно менялись число листьев, темп обучения и число итераций. Их отдельный вклад по этому сравнению определить нельзя.
 
 [Experiment log / Журнал](results/trials.json) · [Split, checksums and confusion matrix / Разбиение, контрольные суммы и матрица ошибок](results/reference.json)
+
+## Run / Запуск
+
+Use Python 3.12. Unzip the [Kaggle files](https://www.kaggle.com/competitions/playground-series-s4e2/data) into `data/` so it contains `train.csv`, `test.csv` and `sample_submission.csv` directly. From the project root run the commands below. Alternatively, use the notebook in the same environment instead of running `train.py`.
+
+Нужен Python 3.12. Положи три CSV из архива Kaggle непосредственно в папку `data/`. Из корня проекта выполни команды ниже. Вместо `train.py` можно запустить все ячейки ноутбука в том же окружении.
+
+```bash
+python -m pip install -r requirements.txt
+python check_inputs.py
+python -m unittest -v
+MPLBACKEND=Agg python train.py
+python check_submission.py
+```
+
+The selected model is retrained on all 20,758 labels only after evaluation. The script writes 13,840 predictions to `output/submission.csv`. Each distinct report gets its own `output/run-*.json` file. The reference report stays unchanged.
+
+После итоговой проверки выбранная модель обучается на всех 20 758 размеченных строках. В `output/submission.csv` сохраняются 13 840 прогнозов в порядке шаблона. Для каждого отличающегося отчёта создаётся отдельный `output/run-*.json`. Эталонные результаты в `results/` сохраняются.
+
+Git author and committer dates were reconstructed retrospectively to reflect a 2024 study schedule.
