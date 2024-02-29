@@ -5,3 +5,35 @@
 Which features distinguish adjacent weight classes? Nine experiments compare seven-class predictions using the same five validation folds. All scores are local. Both Git dates follow a reconstructed February 2024 study schedule (UTC+3).
 
 Какие признаки помогают различить соседние весовые категории? В девяти экспериментах сравниваю прогнозы семи классов на одних и тех же пяти фолдах. Все оценки получены локально. Даты авторства и записи коммитов отражают условный график занятий за февраль 2024 года по Минску.
+
+## Holdout / Отложенная выборка
+
+**Boost · 90.848% accuracy · 0.89851 macro F1**
+
+The model classified 3,772 of 4,152 rows correctly. Confusion between `Overweight_Level_I` and `Overweight_Level_II` accounts for 108 of the 380 errors. This is a local benchmark on competition data. No Kaggle submission was made.
+
+Модель верно определила класс для 3772 из 4152 строк. Из 380 ошибок на пару `Overweight_Level_I` и `Overweight_Level_II` приходится 108. Это локальная оценка на данных соревнования. Прогнозы на Kaggle не отправлялись.
+
+## Experiments / Эксперименты
+
+| Model | OOF accuracy | Δ pp | Macro F1 | Fold SD (pp) |
+|---|---:|---:|---:|---:|
+| Majority | 19.493% | — | 0.04661 | 0.013 |
+| Height + weight | 80.194% | +60.701 | 0.78912 | 0.320 |
+| Logistic | 85.951% | +5.757 | 0.84373 | 0.501 |
+| Logistic + BMI | 86.348% | +0.397 | 0.84839 | 0.446 |
+| Tree | 86.095% | -0.253 | 0.84692 | 0.610 |
+| Forest | 89.811% | +3.716 | 0.88695 | 0.672 |
+| **Boost** | 90.515% | +0.705 | 0.89486 | 0.462 |
+| Boost + BMI | 90.293% | -0.223 | 0.89231 | 0.628 |
+| Small leaves | 90.509% | +0.217 | 0.89474 | 0.402 |
+
+The same 16,606 rows and five stratified folds were used throughout. Each row was scored once per trial by a model trained on the other folds. Δ compares consecutive trials in percentage points. Fold SD describes variation across folds. Preprocessing was fitted on each training fold. IDs were excluded.
+
+Во всех экспериментах использованы одни и те же 16 606 строк и пять стратифицированных фолдов. У каждой строки один прогноз на проверочном фолде. Δ показывает разницу с предыдущей попыткой в процентных пунктах, SD — разброс по фолдам. Кодирование и масштабирование обучались внутри фолда. Идентификаторы исключены.
+
+BMI improved logistic regression by 0.397 pp. For boosting, adding the same feature reduced accuracy by 0.223 pp. The last trial changed three settings together, so its effect cannot be attributed to tree size alone.
+
+Добавление ИМТ улучшило логистическую регрессию на 0.397 п. п. У бустинга тот же признак снизил точность на 0.223 п. п. В последнем эксперименте одновременно менялись число листьев, темп обучения и число итераций. Их отдельный вклад по этому сравнению определить нельзя.
+
+[Experiment log / Журнал](results/trials.json) · [Split, checksums and confusion matrix / Разбиение, контрольные суммы и матрица ошибок](results/reference.json)
